@@ -1,49 +1,41 @@
 {
   "programme": "Halden Vale Health Campus Programme",
-  "as_of": "2026-11-23",
-  "iso_week": 48,
-  "weeks_running": 29,
+  "as_of": "2026-11-30",
+  "iso_week": 49,
+  "weeks_running": 30,
   "last_meeting": "2026-11-19",
   "next_meeting": "2026-12-03",
   "portfolio": {
     "projects": 9,
     "budget_gbp_m": 490.1,
-    "forecast_gbp_m": 495.5,
-    "variance_gbp_m": 5.4,
-    "variance_pct": 1.11,
+    "forecast_gbp_m": 495.3,
+    "variance_gbp_m": 5.2,
+    "variance_pct": 1.07,
     "rag": {
-      "Green": 6,
-      "Amber": 1,
-      "Red": 1
+      "Green": 5,
+      "Amber": 3,
+      "Red": 0
     },
     "not_started": 1
   },
   "raid": {
     "open_by_type": {
-      "Risk": 44,
+      "Risk": 46,
       "Issue": 4,
       "Assumption": 8,
       "Dependency": 3
     },
     "risk_bands": {
       "High": 9,
-      "Medium": 18,
-      "Low": 17
+      "Medium": 17,
+      "Low": 20
     },
-    "reviews_overdue": 5,
-    "raised_this_week": 5,
-    "closed_this_week": 3,
-    "open_risks_delta": -1,
-    "high_exposure_delta": -2,
+    "reviews_overdue": 4,
+    "raised_this_week": 2,
+    "closed_this_week": 0,
+    "open_risks_delta": 2,
+    "high_exposure_delta": 0,
     "top_risks": [
-      {
-        "id": "R-051",
-        "workstream": "Digital and IT",
-        "title": "Legacy system decommissioning dependencies not mapped",
-        "score": 25,
-        "trend": "Flat",
-        "owner_role": "Digital Lead"
-      },
       {
         "id": "R-053",
         "workstream": "Digital and IT",
@@ -57,7 +49,7 @@
         "workstream": "Finance and Commercial",
         "title": "Contingency drawdown ahead of plan (package 4)",
         "score": 25,
-        "trend": "Up",
+        "trend": "Flat",
         "owner_role": "Commercial Lead"
       },
       {
@@ -75,13 +67,21 @@
         "score": 20,
         "trend": "Flat",
         "owner_role": "Clinical Transition Lead"
+      },
+      {
+        "id": "R-051",
+        "workstream": "Digital and IT",
+        "title": "Legacy system decommissioning dependencies not mapped",
+        "score": 20,
+        "trend": "Down",
+        "owner_role": "Digital Lead"
       }
     ]
   },
   "actions": {
     "open": 18,
     "on_hold": 1,
-    "overdue": 8,
+    "overdue": 9,
     "overdue_delta": 1,
     "closed_total": 46,
     "due_before_next_meeting": 1,
@@ -150,12 +150,6 @@
   },
   "history": [
     {
-      "as_of": "2026-09-07",
-      "open_risks": 40,
-      "high_exposure_risks": 10,
-      "overdue_actions": 4
-    },
-    {
       "as_of": "2026-09-14",
       "open_risks": 41,
       "high_exposure_risks": 12,
@@ -220,6 +214,12 @@
       "open_risks": 44,
       "high_exposure_risks": 9,
       "overdue_actions": 8
+    },
+    {
+      "as_of": "2026-11-30",
+      "open_risks": 46,
+      "high_exposure_risks": 9,
+      "overdue_actions": 9
     }
   ],
   "files": [
