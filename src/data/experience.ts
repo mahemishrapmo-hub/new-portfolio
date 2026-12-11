@@ -26,6 +26,22 @@ export const roles: Role[] = [
   },
   {
     ref: 'EXP-02',
+    title: 'SaaS Writer (Contract)',
+    org: 'Mercor',
+    period: 'Nov 2026 to present',
+    current: true,
+    points: [
+      'Part-time contract alongside my NHS role on a SaaS-focused project, recording expert workflows used to train and evaluate AI models.',
+      'Designing multi-stage data analysis tasks end to end, from the business problem and synthetic datasets through to expected outputs and acceptance checks, with each task building on the outputs of the last.',
+      'Debugging and extending R (dplyr) scripts in RStudio that reconcile contracts, product usage and invoices across 2,000+ account-month records, classify variances into six statuses and tie out to £0.00.',
+      'Loading R outputs into Google Sheets close packs and building tie-out checks against the source figures.',
+      'Recording each workflow in a single unedited take of under an hour while narrating the judgement calls behind every step.',
+      'Self-checking every deliverable against detailed quality and recording standards before submission.',
+      'First task approved on first review.',
+    ],
+  },
+  {
+    ref: 'EXP-03',
     title: 'PMO Coordinator',
     org: 'North West Anglia NHS Foundation Trust',
     period: 'Jan 2024 to July 2026',
@@ -95,8 +111,8 @@ export const credentials: Credential[] = [
 ];
 
 export const stack = [
-  { group: 'Analysis', items: ['Python (Pandas, NumPy, Scikit-learn)', 'SQL', 'R'] },
-  { group: 'Reporting', items: ['Power BI with DAX and Power Query', 'Excel', 'SharePoint'] },
+  { group: 'Analysis', items: ['Python (Pandas, NumPy, Scikit-learn)', 'SQL', 'R (dplyr) in RStudio'] },
+  { group: 'Reporting', items: ['Power BI with DAX and Power Query', 'Excel', 'Google Sheets', 'SharePoint'] },
   { group: 'PMO', items: ['RAID and risk management', 'Programme governance and action tracking', 'NEC contract environment', 'NHS SBS on Oracle Cloud ERP'] },
   { group: 'Build', items: ['Astro and TypeScript', 'GitHub Actions', 'Cloudflare Pages', 'TrueNAS'] },
 ];
