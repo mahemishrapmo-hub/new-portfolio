@@ -1,8 +1,8 @@
 {
   "programme": "Halden Vale Health Campus Programme",
-  "as_of": "2026-12-07",
-  "iso_week": 50,
-  "weeks_running": 31,
+  "as_of": "2026-12-14",
+  "iso_week": 51,
+  "weeks_running": 32,
   "last_meeting": "2026-12-03",
   "next_meeting": "2026-12-17",
   "portfolio": {
@@ -20,21 +20,21 @@
   },
   "raid": {
     "open_by_type": {
-      "Risk": 46,
-      "Issue": 5,
-      "Assumption": 8,
+      "Risk": 45,
+      "Issue": 6,
+      "Assumption": 9,
       "Dependency": 3
     },
     "risk_bands": {
-      "High": 8,
-      "Medium": 19,
-      "Low": 19
+      "High": 11,
+      "Medium": 16,
+      "Low": 18
     },
     "reviews_overdue": 1,
-    "raised_this_week": 2,
-    "closed_this_week": 1,
-    "open_risks_delta": 0,
-    "high_exposure_delta": -1,
+    "raised_this_week": 4,
+    "closed_this_week": 3,
+    "open_risks_delta": -1,
+    "high_exposure_delta": 3,
     "top_risks": [
       {
         "id": "R-053",
@@ -43,14 +43,6 @@
         "score": 25,
         "trend": "Flat",
         "owner_role": "Digital Lead"
-      },
-      {
-        "id": "R-063",
-        "workstream": "Finance and Commercial",
-        "title": "Contingency drawdown ahead of plan (package 4)",
-        "score": 25,
-        "trend": "Flat",
-        "owner_role": "Commercial Lead"
       },
       {
         "id": "R-011",
@@ -75,14 +67,22 @@
         "score": 20,
         "trend": "Flat",
         "owner_role": "Digital Lead"
+      },
+      {
+        "id": "R-063",
+        "workstream": "Finance and Commercial",
+        "title": "Contingency drawdown ahead of plan (package 4)",
+        "score": 20,
+        "trend": "Down",
+        "owner_role": "Commercial Lead"
       }
     ]
   },
   "actions": {
     "open": 15,
     "on_hold": 1,
-    "overdue": 5,
-    "overdue_delta": -4,
+    "overdue": 6,
+    "overdue_delta": 1,
     "closed_total": 52,
     "due_before_next_meeting": 1,
     "attention": [
@@ -124,7 +124,7 @@
         "due": "2026-12-03",
         "status": "In progress",
         "flag": "Overdue",
-        "latest": "19.11.2026 - DGL - Paper submitted to programme board for approval."
+        "latest": "12.12.2026 - DGL - Meeting held with contractor, next steps agreed."
       },
       {
         "id": "A059",
@@ -143,18 +143,12 @@
         "owner_role": "Construction Project Manager",
         "due": "2026-12-10",
         "status": "New",
-        "flag": "Due before next meeting",
+        "flag": "Overdue",
         "latest": ""
       }
     ]
   },
   "history": [
-    {
-      "as_of": "2026-09-21",
-      "open_risks": 40,
-      "high_exposure_risks": 12,
-      "overdue_actions": 9
-    },
     {
       "as_of": "2026-09-28",
       "open_risks": 39,
@@ -220,6 +214,12 @@
       "open_risks": 46,
       "high_exposure_risks": 8,
       "overdue_actions": 5
+    },
+    {
+      "as_of": "2026-12-14",
+      "open_risks": 45,
+      "high_exposure_risks": 11,
+      "overdue_actions": 6
     }
   ],
   "files": [
