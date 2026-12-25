@@ -1,7 +1,7 @@
 // The /now page. Review it monthly. The page shows how long ago this date was,
 // and the dot turns amber after 45 days, so a stale page is obvious to you and to visitors.
 export const now = {
-  reviewed: '2026-11-13',
+  reviewed: '2026-12-25',
   sections: [
     {
       ref: 'NOW-01',

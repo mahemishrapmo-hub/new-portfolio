@@ -1,0 +1,232 @@
+---
+// Portrait with a moving hole that shows the synthetic programme underneath.
+// Figures are read from the weekly snapshot at build time.
+import snap from '../data/synthetic/snapshot.json';
+
+const { portfolio: p, raid } = snap;
+const bands = [
+  { name: 'High', n: raid.risk_bands.High, colour: 'var(--status-red)' },
+  { name: 'Medium', n: raid.risk_bands.Medium, colour: 'var(--status-amber)' },
+  { name: 'Low', n: raid.risk_bands.Low, colour: 'var(--status-green)' },
+];
+const most = Math.max(...bands.map((b) => b.n));
+const asOf = new Date(`${snap.as_of}T00:00:00Z`).toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<figure class="xray">
+  <div class="frame">
+    <div class="data">
+      <p class="tag">Synthetic programme, {asOf}</p>
+      <dl>
+        <div><dt>Projects</dt><dd>{p.projects}</dd></div>
+        <div><dt>Open risks</dt><dd>{raid.open_by_type.Risk}</dd></div>
+        <div><dt>Budget</dt><dd>£{Math.round(p.budget_gbp_m)}m</dd></div>
+        <div><dt>Forecast</dt><dd>£{Math.round(p.forecast_gbp_m)}m</dd></div>
+      </dl>
+      <ul>
+        {bands.map((b) => (
+          <li>
+            <span>{b.name}</span>
+            <i style={`width:${(b.n / most) * 100}%;background:${b.colour}`} />
+            <span>{b.n}</span>
+          </li>
+        ))}
+      </ul>
+      <dl>
+        <div><dt>Green</dt><dd>{p.rag.Green}</dd></div>
+        <div><dt>Amber</dt><dd>{p.rag.Amber}</dd></div>
+        <div><dt>Red</dt><dd>{p.rag.Red}</dd></div>
+        <div><dt>Not started</dt><dd>{p.not_started}</dd></div>
+      </dl>
+    </div>
+    <img
+      src="/images/portrait-880.webp"
+      srcset="/images/portrait-480.webp 480w, /images/portrait-880.webp 880w"
+      sizes="(max-width: 860px) 90vw, 400px"
+      width="880"
+      height="1173"
+      alt="Mahe Mishra"
+      fetchpriority="high"
+      draggable="false"
+    />
+  </div>
+  <figcaption>
+    <span class="mono">Move across the photo</span>
+    <button type="button" class="mono" aria-pressed="false">Show the data</button>
+  </figcaption>
+</figure>
+
+<style>
+  .xray {
+    margin: 0;
+    width: 100%;
+    max-width: 25rem;
+  }
+
+  .frame {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    background: #10161d;
+    touch-action: pan-y;
+    cursor: crosshair;
+    user-select: none;
+    -webkit-user-select: none;
+    container-type: inline-size;
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    --x: 74%;
+    --y: 78%;
+    --r: 29cqw;
+    -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), transparent 68%, #000 70%);
+    mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), transparent 68%, #000 70%);
+    transition: opacity 0.25s ease;
+  }
+
+  .frame.open img {
+    opacity: 0;
+  }
+
+  .data {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2cqw;
+    padding: 5cqw;
+    color: #e8ecef;
+    font-family: var(--font-mono);
+    font-size: max(3.2cqw, 0.66rem);
+    line-height: 1.3;
+  }
+
+  .tag {
+    margin: 0;
+    color: #f08a5d;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5cqw;
+    margin: 0;
+  }
+
+  dl div {
+    border: 1px solid #37444f;
+    background: #161e27;
+    padding: 2.5cqw 3cqw;
+  }
+
+  dt {
+    color: #93a0ab;
+  }
+
+  dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 9cqw;
+    font-variant-numeric: tabular-nums;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 18cqw 1fr 7cqw;
+    align-items: center;
+    gap: 2cqw;
+    margin-top: 1.5cqw;
+  }
+
+  li i {
+    height: 3.5cqw;
+  }
+
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.6rem;
+    color: var(--muted);
+  }
+
+  button {
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink);
+    padding: 0.4rem 0.7rem;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  const frame = document.querySelector<HTMLElement>('.xray .frame');
+  const img = frame?.querySelector('img');
+  const button = document.querySelector<HTMLButtonElement>('.xray button');
+
+  button?.addEventListener('click', () => {
+    const open = frame!.classList.toggle('open');
+    button.setAttribute('aria-pressed', String(open));
+    button.textContent = open ? 'Show the photo' : 'Show the data';
+  });
+
+  if (frame && img) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let x = 0;
+    let y = 0;
+    let tx = 0;
+    let ty = 0;
+    let held = -Infinity;
+    let request = 0;
+
+    const aim = (e: PointerEvent) => {
+      const box = frame.getBoundingClientRect();
+      tx = e.clientX - box.left;
+      ty = e.clientY - box.top;
+      held = performance.now();
+    };
+    frame.addEventListener('pointermove', aim);
+    frame.addEventListener('pointerdown', aim);
+
+    const draw = (t: number) => {
+      const w = frame.clientWidth;
+      const h = frame.clientHeight;
+      // Left alone, the hole drifts across the jacket and stays off the face.
+      if (t - held > 2500) {
+        tx = calm ? w * 0.74 : w * (0.5 + 0.28 * Math.sin(t / 1600));
+        ty = calm ? h * 0.78 : h * (0.76 + 0.09 * Math.sin(t / 1000));
+      }
+      x = x ? x + (tx - x) * 0.16 : tx;
+      y = y ? y + (ty - y) * 0.16 : ty;
+      img.style.setProperty('--x', `${x}px`);
+      img.style.setProperty('--y', `${y}px`);
+      request = requestAnimationFrame(draw);
+    };
+
+    // Only animate while the photo is on screen.
+    new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(request);
+      if (entry.isIntersecting) request = requestAnimationFrame(draw);
+    }).observe(frame);
+  }
+</script>

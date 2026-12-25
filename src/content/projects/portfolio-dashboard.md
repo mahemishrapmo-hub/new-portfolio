@@ -1,14 +1,14 @@
 ---
 ref: PRJ-02
 title: PMO central portfolio dashboard
-status: in-progress
+status: live
 order: 2
 featured: true
 summary: One view of every project, risk, action and pound across a PMO. Built in the open on a synthetic programme that moves forward every Monday.
 tags: ['Power BI', 'DAX', 'PMO', 'Python']
 stack: ['Power BI', 'DAX', 'Power Query', 'Python', 'GitHub Actions']
 data: Synthetic programme regenerated every Monday. The benchmark layer uses public NISTA major projects data, published under the Open Government Licence v3.0.
-updated: 2026-11-02
+updated: 2026-12-25
 snapshot: portfolio
 links:
   - label: Download the RAID log CSV
@@ -33,4 +33,4 @@ The central dashboard puts all four into one model with shared dimensions, so a 
 
 ## Status
 
-The data engine is live and the snapshot below is rebuilt from it on every deploy. The Power BI report pages are in build on personal hardware. The `.pbix` and a walkthrough of the model and measures will be published here when they are ready.
+The data engine is live, the dashboard is in place and the snapshot below is rebuilt on every deploy. A walkthrough of the model and measures is still to be published here.
