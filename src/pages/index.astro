@@ -21,6 +21,7 @@ const cases = await getCases();
       <div>
         <p class="mono reveal d1">Register / {profile.name} / {profile.location}</p>
         <h1><span class="wipe">PMO and</span><br /><span class="wipe">Data Analyst.</span></h1>
+        <IntroVideo />
         <p class="sub reveal d2">{profile.headline}.</p>
         <p class="lede reveal d2">
           I am {profile.name}, at {profile.org} on the {profile.programme}, a £1B+ NEC
@@ -30,7 +31,6 @@ const cases = await getCases();
         <StatusRow />
         <div class="cta reveal d3">
           <a class="btn solid" href={profile.cvUrl}>View CV</a>
-          <IntroVideo />
           <a class="btn" href="/projects/">See the work</a>
         </div>
       </div>
@@ -155,7 +155,8 @@ const cases = await getCases();
     }
 
     .hero-grid > div:first-child > .mono,
-    .hero-grid > div:first-child > h1 {
+    .hero-grid > div:first-child > h1,
+    .hero-grid > div:first-child > :global(.intro-cta) {
       order: 0;
     }
 
