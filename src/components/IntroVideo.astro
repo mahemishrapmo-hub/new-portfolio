@@ -1,0 +1,95 @@
+---
+// "Watch my intro" button that opens the video in a dialog with chapter jumps.
+const chapters = [
+  { label: 'Start', at: 0 },
+  { label: 'RAID dashboard', at: 9.5 },
+  { label: 'Financial controls', at: 23 },
+  { label: '£280k savings', at: 27.5 },
+];
+---
+
+<button type="button" class="btn" data-intro-open>Watch my intro</button>
+
+<dialog class="intro-video" aria-label="Intro video">
+  <video controls playsinline preload="none" poster="/video/intro-poster.jpg">
+    <source src="/video/intro.mp4" type="video/mp4" />
+  </video>
+  <div class="chapters">
+    {chapters.map((c) => <button type="button" class="btn" data-at={c.at}>{c.label}</button>)}
+    <button type="button" class="btn solid" data-intro-close>Close</button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('dialog.intro-video');
+  const video = dialog?.querySelector('video');
+  if (dialog && video) {
+    document.querySelector('[data-intro-open]')?.addEventListener('click', () => {
+      dialog.showModal();
+      video.play().catch(() => {});
+    });
+    dialog.querySelector('[data-intro-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => video.pause());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.querySelectorAll<HTMLButtonElement>('[data-at]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const jump = () => (video.currentTime = Number(b.dataset.at));
+        if (video.readyState) jump();
+        else video.addEventListener('loadedmetadata', jump, { once: true });
+        video.play().catch(() => {});
+      }),
+    );
+  }
+</script>
+
+<style>
+  button.btn {
+    background: transparent;
+    cursor: pointer;
+    line-height: inherit;
+  }
+
+  button.btn:hover {
+    background: var(--ink);
+  }
+
+  button.btn.solid {
+    background: var(--accent);
+  }
+
+  .intro-video {
+    padding: 0.75rem;
+    border: 1px solid var(--line-strong);
+    background: var(--paper-raised);
+    color: var(--ink);
+    width: min(25rem, calc(100vw - 2rem));
+  }
+
+  .intro-video::backdrop {
+    background: rgb(0 0 0 / 0.75);
+  }
+
+  .intro-video video {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 68vh;
+    aspect-ratio: 9 / 16;
+    margin: 0 auto;
+    background: #0b1018;
+  }
+
+  .chapters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+  }
+
+  .chapters .btn {
+    font-size: 0.68rem;
+    padding: 0.45rem 0.7rem;
+  }
+</style>
