@@ -1,16 +1,16 @@
 {
   "programme": "Halden Vale Health Campus Programme",
-  "as_of": "2026-12-21",
-  "iso_week": 52,
-  "weeks_running": 33,
+  "as_of": "2026-12-28",
+  "iso_week": 53,
+  "weeks_running": 34,
   "last_meeting": "2026-12-17",
   "next_meeting": "2026-12-31",
   "portfolio": {
     "projects": 9,
     "budget_gbp_m": 490.1,
-    "forecast_gbp_m": 495.3,
-    "variance_gbp_m": 5.2,
-    "variance_pct": 1.07,
+    "forecast_gbp_m": 495.0,
+    "variance_gbp_m": 4.9,
+    "variance_pct": 1.01,
     "rag": {
       "Green": 5,
       "Amber": 3,
@@ -20,20 +20,20 @@
   },
   "raid": {
     "open_by_type": {
-      "Risk": 45,
-      "Issue": 6,
-      "Assumption": 9,
+      "Risk": 44,
+      "Issue": 5,
+      "Assumption": 8,
       "Dependency": 3
     },
     "risk_bands": {
       "High": 11,
-      "Medium": 15,
-      "Low": 19
+      "Medium": 16,
+      "Low": 17
     },
-    "reviews_overdue": 1,
+    "reviews_overdue": 0,
     "raised_this_week": 1,
-    "closed_this_week": 1,
-    "open_risks_delta": 0,
+    "closed_this_week": 4,
+    "open_risks_delta": -1,
     "high_exposure_delta": 0,
     "top_risks": [
       {
@@ -41,7 +41,7 @@
         "workstream": "Clinical Mobilisation",
         "title": "Training plan for new building not resourced",
         "score": 25,
-        "trend": "Up",
+        "trend": "Flat",
         "owner_role": "Clinical Transition Lead"
       },
       {
@@ -69,20 +69,20 @@
         "owner_role": "Digital Lead"
       },
       {
-        "id": "R-063",
-        "workstream": "Finance and Commercial",
-        "title": "Contingency drawdown ahead of plan (package 4)",
+        "id": "R-064",
+        "workstream": "Main Build",
+        "title": "Inflation on mechanical and electrical packages exceeds allowance (temporary works)",
         "score": 20,
-        "trend": "Flat",
-        "owner_role": "Commercial Lead"
+        "trend": "Up",
+        "owner_role": "Programme Director"
       }
     ]
   },
   "actions": {
     "open": 13,
     "on_hold": 2,
-    "overdue": 3,
-    "overdue_delta": -3,
+    "overdue": 4,
+    "overdue_delta": 1,
     "closed_total": 56,
     "due_before_next_meeting": 1,
     "attention": [
@@ -123,18 +123,12 @@
         "owner_role": "Digital Lead",
         "due": "2026-12-27",
         "status": "New",
-        "flag": "Due before next meeting",
+        "flag": "Overdue",
         "latest": ""
       }
     ]
   },
   "history": [
-    {
-      "as_of": "2026-10-05",
-      "open_risks": 40,
-      "high_exposure_risks": 10,
-      "overdue_actions": 5
-    },
     {
       "as_of": "2026-10-12",
       "open_risks": 40,
@@ -200,6 +194,12 @@
       "open_risks": 45,
       "high_exposure_risks": 11,
       "overdue_actions": 3
+    },
+    {
+      "as_of": "2026-12-28",
+      "open_risks": 44,
+      "high_exposure_risks": 11,
+      "overdue_actions": 4
     }
   ],
   "files": [
